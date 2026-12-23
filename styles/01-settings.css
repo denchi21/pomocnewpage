@@ -1,81 +1,68 @@
 /* Colors, fonts and shared defaults */
+
+/* Every color that changes with the theme lives here. Component styles only use the variables. */
 :root {
-  --paper: #f6f5f0;
-  --white: #fff;
+  color-scheme: light;
+  --paper: #f4f6f1;
+  --surface: #fff;
+  --surfaceHover: #f0f5eb;
+  --band: #e4ebdf;
+  --field: #fafbf8;
+  --line: #cbd5c7;
+  --fieldLine: #84927f;
   --ink: #17251f;
-  --muted: #69736d;
+  --muted: #526058;
+  --accent: #1c4536;
+  --accentSoft: #3d6a4e;
+  --chip: #cfe0c1;
   --green: #1c4536;
+  --greenHover: #285743;
+  --panel: #1c4536;
+  --panelInk: #f0f5eb;
+  --panelAccent: #c6e3a4;
+  --panelLine: #ffffff4d;
+  --focus: #55803f;
+
+  /* The same in both themes: the hero photo, brand panels and footer are always dark. */
+  --forest: #1c4536;
+  --night: #17251f;
   --lime: #c6e3a4;
-  --line: #dedfd8;
-  --band: #e9ece4;
-  --cardHover: #edf2e8;
-  --field: #fcfcfa;
-  --link: #1c4536;
-  --serif: 'Site Serif', Georgia, 'Times New Roman', serif;
-  --sans: 'Site Sans', Arial, sans-serif;
-  --display: 'Site Display', Arial, sans-serif;
+
+  --serif: Georgia, 'Times New Roman', serif;
+  --sans: Arial, sans-serif;
 }
 :root[data-theme='dark'] {
   color-scheme: dark;
   --paper: #28322c;
-  --white: #333e36;
+  --surface: #333e36;
+  --surfaceHover: #3d4941;
+  --band: #333e36;
+  --field: #303a33;
+  --line: #4a574e;
+  --fieldLine: #85938a;
   --ink: #f0f3ef;
   --muted: #c1ccc3;
-  --green: #456d52;
-  --lime: #d0e8ae;
-  --line: #4a574e;
-  --band: #333e36;
-  --cardHover: #3d4941;
-  --field: #303a33;
-  --link: #d0e8ae;
-}
-:root[data-theme='light'] {
-  color-scheme: light;
-}
-* {
-  box-sizing: border-box;
-}
-@font-face {
-  font-family: 'Site Sans';
-  src: local('Arial');
-  font-display: swap;
-}
-@font-face {
-  font-family: 'Site Display';
-  src: local('Arial');
-  font-display: swap;
-}
-@font-face {
-  font-family: 'Site Serif';
-  src: local('Georgia');
-  font-display: swap;
+  --accent: #c6e3a4;
+  --accentSoft: #a9c99a;
+  --chip: #24352b;
+  --green: #3f674c;
+  --greenHover: #4a7458;
+  --panel: #c3d6b8;
+  --panelInk: #17382b;
+  --panelAccent: #1c4536;
+  --panelLine: #1c453673;
+  --focus: #a9c99a;
 }
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 90px;
 }
 body {
-  margin: 0;
   background: var(--paper);
   color: var(--ink);
   font-family: var(--sans);
   font-size: 17px;
   line-height: 1.65;
-}
-#hero {
-  min-height: 605px;
-}
-#trust {
-  min-height: 96px;
-}
-#services {
-  min-height: 850px;
-}
-#about {
-  min-height: 650px;
-}
-#contact {
-  min-height: 800px;
 }
 a {
   color: inherit;
@@ -86,6 +73,6 @@ button:focus-visible,
 input:focus-visible,
 select:focus-visible,
 textarea:focus-visible {
-  outline: 3px solid #89a873;
+  outline: 3px solid var(--focus);
   outline-offset: 3px;
 }

@@ -3,22 +3,14 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
-    <meta name="theme-color" content="#f6f5f0">
+    <meta name="theme-color" content="#f4f6f1">
     <link rel="icon" href="src/images/favicon.svg" type="image/svg+xml">
-    <script>
-      (() => {
-        const SAVED_THEME = localStorage.getItem('pomoc-theme');
-        const PREFERRED_THEME = window.matchMedia('(prefers-color-scheme: dark)').matches
-          ? 'dark'
-          : 'light';
-        document.documentElement.dataset.theme = SAVED_THEME || PREFERRED_THEME;
-      })();
-    </script>
+    <script src="theme.js?v=1"></script>
     <title>
       Ochrana osobních údajů — POMOC, k.s.
     </title>
     <link rel="stylesheet" href="modernnormalize.css">
-    <link rel="stylesheet" href="styles.css?v=3">
+    <link rel="stylesheet" href="styles.css?v=7">
   </head>
   <body>
     <header class="Topbar">
@@ -32,16 +24,16 @@
         Informace o zpracování osobních údajů
       </h1>
       <p>
-        Údaje, které vyplníte ve formuláři, jsou určeny pro vyřízení vašeho dotazu a navázání komunikace. Správcem je POMOC, k.s., IČ 615 38 469, Náměstí B. Smetany 25, 463 43 Český Dub I, e-mail: <a href="mailto:pomocks@pomocks.cz">pomocks@pomocks.cz</a>.
+        Údaje, které vyplníte ve formuláři, jsou určeny pro vyřízení vašeho dotazu a navázání komunikace. Správcem je POMOC, k.s., IČO 61538469, se sídlem nám. Bedřicha Smetany 25, Český Dub I, 463 43 Český Dub, zapsaná v obchodním rejstříku vedeném Krajským soudem v Ústí nad Labem, oddíl A, vložka 5250, e-mail: <a href="mailto:pomocks@pomocks.cz">pomocks@pomocks.cz</a>.
       </p>
       <p>
-        Právním základem zpracování je jednání o poskytnutí služby a vyřízení vašeho požadavku. Údaje nepoužíváme k zasílání marketingových sdělení. Uchováváme je po dobu potřebnou k vyřízení dotazu, případně po dobu vyžadovanou právními předpisy, pokud na komunikaci naváže smluvní vztah.
+        Právním základem zpracování je provedení opatření přijatých před uzavřením smlouvy na vaši žádost podle čl. 6 odst. 1 písm. b) nařízení (EU) 2016/679 (GDPR), v ostatních případech náš oprávněný zájem odpovědět na váš dotaz podle čl. 6 odst. 1 písm. f) GDPR. Poskytnutí údajů je dobrovolné, bez nich vám ale nemůžeme odpovědět. K automatizovanému rozhodování ani profilování nedochází. Údaje nepoužíváme k zasílání marketingových sdělení. Uchováváme je po dobu potřebnou k vyřízení dotazu, případně po dobu vyžadovanou právními předpisy, pokud na komunikaci naváže smluvní vztah.
       </p>
       <p>
-        Formulář zajišťuje služba FormSubmit, která předává obsah formuláře e-mailem správci a může podání uchovávat ve svém archivu po dobu až 30 dnů. Více informací najdete v <a href="https://formsubmit.co/privacy" target="_blank" rel="noopener">zásadách ochrany soukromí služby FormSubmit</a>. Do formuláře proto nevkládejte hesla ani zvláštní kategorie osobních údajů.
+        Formulář zajišťuje služba FormSubmit, která předává obsah formuláře e-mailem správci a může podání uchovávat ve svém archivu po dobu až 30 dnů. Více informací najdete v <a href="https://formsubmit.co/privacy.pdf" target="_blank" rel="noopener">zásadách ochrany soukromí služby FormSubmit</a>. Do formuláře proto nevkládejte hesla ani zvláštní kategorie osobních údajů.
       </p>
       <p>
-        Máte právo požadovat přístup k osobním údajům, jejich opravu nebo výmaz, případně vznést námitku či požadovat omezení zpracování. Se žádostí se obraťte na správce výše uvedeným e-mailem. Máte také právo podat stížnost u Úřadu pro ochranu osobních údajů.
+        Máte právo požadovat přístup k osobním údajům, jejich opravu nebo výmaz, omezení zpracování a přenositelnost údajů. Proti zpracování založenému na oprávněném zájmu můžete vznést námitku. Se žádostí se obraťte na správce výše uvedeným e-mailem. Máte také právo podat stížnost u <a href="https://uoou.gov.cz/verejnost/stiznost-na-spravce-nebo-zpracovatele" target="_blank" rel="noopener">Úřadu pro ochranu osobních údajů</a>, Pplk. Sochora 727/27, 170 00 Praha 7.
       </p>
     </main>
     <footer>

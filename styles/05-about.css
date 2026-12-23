@@ -12,7 +12,7 @@
 .AboutVisual {
   margin: 0;
   min-height: 410px;
-  background: var(--green);
+  background: var(--panel);
   position: relative;
   overflow: hidden;
   display: grid;
@@ -21,7 +21,7 @@
 .AboutVisual:before, .AboutVisual:after {
   content: '';
   position: absolute;
-  border: 1px solid #ffffff20;
+  border: 1px solid var(--panelLine);
   border-radius: 50%;
   width: 370px;
   height: 370px;
@@ -33,12 +33,12 @@
 .AboutMonogram {
   position: relative;
   z-index: 1;
-  color: #e5eddf;
+  color: var(--panelInk);
   font: italic 220px/1 var(--serif);
   letter-spacing: -30px;
 }
 .AboutMonogram span {
-  color: var(--lime);
+  color: var(--panelAccent);
 }
 .AboutPhotoNote {
   position: absolute;
@@ -48,9 +48,9 @@
   max-width: 190px;
   margin: 0;
   padding: 8px 11px;
-  border: 1px solid #a8c095;
-  background: #17251f66;
-  color: #e7ede6;
+  border: 1px solid var(--panelAccent);
+  background: var(--panel);
+  color: var(--panelInk);
   font-size: 12px;
   line-height: 1.5;
 }
@@ -61,28 +61,28 @@
   display: flex;
   align-items: center;
   gap: 12px;
-  color: #d0dbcf;
-  font-size: 10px;
+  color: var(--panelInk);
+  font-size: 12px;
   line-height: 1.5;
   letter-spacing: 1px;
 }
 .CaptionLine {
   width: 26px;
   height: 1px;
-  background: var(--lime);
+  background: var(--panelAccent);
 }
 .AboutStamp {
   position: absolute;
   right: 24px;
   top: 24px;
-  border: 1px solid #a8c095;
+  border: 1px solid var(--panelAccent);
   border-radius: 50%;
   width: 67px;
   height: 67px;
   display: grid;
   place-content: center;
   text-align: center;
-  color: var(--lime);
+  color: var(--panelAccent);
   font: 700 11px/1.5 var(--sans);
   letter-spacing: 1px;
   transform: rotate(8deg);
@@ -115,8 +115,8 @@
   width: 21px;
   height: 21px;
   border-radius: 50%;
-  background: #d5e2cc;
-  color: var(--green);
+  background: var(--chip);
+  color: var(--accent);
   font-size: 11px;
   flex: none;
 }

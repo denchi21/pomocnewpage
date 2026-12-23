@@ -1,69 +1,57 @@
-const SECTIONS = [
-  ['hero', 'hero'],
-  ['trust', 'trust'],
-  ['services', 'services'],
-  ['about', 'about'],
-  ['contact', 'contact'],
-];
+const MIN_FILL_TIME_MS = 4000;
+const MAX_MESSAGE_LINKS = 2;
+const LINK_PATTERN = /(?:https?:\/\/)?www\.|https?:\/\//gi;
+const LINK_MARKUP_PATTERN = /<a\s|\[url|\[link/i;
 
-const THEME_TOGGLE = document.querySelector('.ThemeToggle');
-const SYSTEM_THEME = window.matchMedia('(prefers-color-scheme: dark)');
+/** Returns a message for the visitor when the submission looks like spam, otherwise an empty string. */
+function findSpamProblem(data, elapsedTime) {
+  const name = String(data.get('name'));
+  const message = String(data.get('message'));
+  const linkCount = (message.match(LINK_PATTERN) || []).length;
 
-/** Applies the selected theme and updates the browser theme color and toggle label. */
-function applyTheme(theme) {
-  document.documentElement.dataset.theme = theme;
-  document.querySelector('meta[name="theme-color"]')?.setAttribute(
-    'content',
-    theme === 'dark' ? '#26312b' : '#f6f5f0',
-  );
-
-  if (THEME_TOGGLE) {
-    const nextTheme = theme === 'dark' ? 'světlý' : 'tmavý';
-    THEME_TOGGLE.setAttribute('aria-label', `Přepnout na ${nextTheme} režim`);
-    THEME_TOGGLE.setAttribute('title', `Přepnout na ${nextTheme} režim`);
+  if (String(data.get('_honey') || '').trim()) {
+    return 'Zprávu se nepodařilo odeslat. Napište nám prosím přímo na uvedený e-mail.';
   }
-}
-
-/** Toggles the theme and saves the selection on this device. */
-function handleThemeToggle() {
-  const nextTheme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
-  localStorage.setItem('pomoc-theme', nextTheme);
-  applyTheme(nextTheme);
-}
-
-/** Follows the system theme until the user chooses a theme manually. */
-function handleSystemThemeChange(event) {
-  if (!localStorage.getItem('pomoc-theme')) {
-    applyTheme(event.matches ? 'dark' : 'light');
+  if (elapsedTime < MIN_FILL_TIME_MS) {
+    return 'Formulář byl odeslán příliš rychle. Počkejte pár sekund a zkuste to znovu.';
   }
-}
-
-applyTheme(localStorage.getItem('pomoc-theme') || (SYSTEM_THEME.matches ? 'dark' : 'light'));
-THEME_TOGGLE?.addEventListener('click', handleThemeToggle);
-SYSTEM_THEME.addEventListener('change', handleSystemThemeChange);
-
-/** Loads one section HTML file into its page container. */
-async function loadSection([elementId, fileName]) {
-  const response = await fetch(`sections/${fileName}.html`);
-
-  if (!response.ok) {
-    throw new Error(`Nepodařilo se načíst ${fileName}`);
+  if (name.search(LINK_PATTERN) !== -1) {
+    return 'Do jména prosím nevkládejte odkazy.';
   }
-
-  document.getElementById(elementId).innerHTML = await response.text();
+  if (LINK_MARKUP_PATTERN.test(message) || linkCount > MAX_MESSAGE_LINKS) {
+    return `Zpráva může obsahovat nejvýše ${MAX_MESSAGE_LINKS} odkazy a žádné HTML značky. Upravte ji prosím.`;
+  }
+  return '';
 }
 
-/** Initializes interactive features after all page sections have loaded. */
-function initializePage() {
-  document.getElementById('year').textContent = new Date().getFullYear();
-  initializeContactForm();
-  initializeMobileNavigation();
+/** Builds the email: FormSubmit prints the fields as table rows in this order and hides those starting with "_". */
+function buildEmailPayload(data) {
+  const readField = (fieldName) => String(data.get(fieldName)).trim();
+  const name = readField('name').replace(/\s+/g, ' ');
+  const email = readField('email');
+  const topic = readField('topic');
+
+  return {
+    Jméno: name,
+    // Keep this key as "email": FormSubmit relies on it for the reply address.
+    email,
+    Téma: topic,
+    Zpráva: readField('message'),
+    Odesláno: new Date().toLocaleString('cs-CZ', {
+      timeZone: 'Europe/Prague',
+      dateStyle: 'long',
+      timeStyle: 'short',
+    }),
+    _subject: `Poptávka z webu: ${topic} – ${name}`,
+    _replyto: email,
+    _template: 'table',
+  };
 }
 
-/** Attaches the form submit handler and adds basic bot protection. */
+/** Attaches the form submit handler. */
 function initializeContactForm() {
   const form = document.getElementById('contact-form');
-  const formStartedAt = Date.now();
+  let formStartedAt = Date.now();
 
   /** Validates the form and sends its contents through the configured FormSubmit service. */
   async function handleContactSubmit(event) {
@@ -71,14 +59,14 @@ function initializeContactForm() {
 
     const note = document.getElementById('form-note');
     const data = new FormData(form);
-    const honeypot = String(data.get('_honey') || '').trim();
-
-    if (honeypot || Date.now() - formStartedAt < 2500) {
-      note.textContent = 'Zprávu se nepodařilo odeslat. Zkuste to prosím znovu.';
-      return;
-    }
 
     if (!form.reportValidity()) return;
+
+    const spamProblem = findSpamProblem(data, Date.now() - formStartedAt);
+    if (spamProblem) {
+      note.textContent = spamProblem;
+      return;
+    }
 
     const recipient = window.CONTACT_FORM_CONFIG?.recipient;
     if (!recipient) {
@@ -90,11 +78,6 @@ function initializeContactForm() {
     submitButton.disabled = true;
     note.textContent = 'Odesíláme zprávu…';
 
-    const payload = Object.fromEntries(data.entries());
-    payload._subject = `Poptávka z webu — ${payload.topic}`;
-    payload._replyto = payload.email;
-    payload._template = 'table';
-
     try {
       const response = await fetch(
         `https://formsubmit.co/ajax/${encodeURIComponent(recipient)}`,
@@ -104,7 +87,7 @@ function initializeContactForm() {
             'Content-Type': 'application/json',
             Accept: 'application/json',
           },
-          body: JSON.stringify(payload),
+          body: JSON.stringify(buildEmailPayload(data)),
         },
       );
       const result = await response.json();
@@ -114,6 +97,7 @@ function initializeContactForm() {
       }
 
       form.reset();
+      formStartedAt = Date.now();
       note.textContent = 'Děkujeme, zpráva byla odeslána. Brzy se vám ozveme.';
     } catch {
       note.textContent = 'Odeslání se nezdařilo. Napište nám prosím přímo na uvedený e-mail.';
@@ -150,12 +134,32 @@ function initializeMobileNavigation() {
   }
 }
 
+/** Loads every HTML file from sections/ and inserts them together, so the page does not jump. */
+async function loadSections() {
+  const containers = [...document.querySelectorAll('[data-section]')];
+  const parts = await Promise.all(containers.map(async ({ dataset }) => {
+    const response = await fetch(`sections/${dataset.section}.html`);
+    if (!response.ok) throw new Error(`Nepodařilo se načíst ${dataset.section}`);
+    return response.text();
+  }));
+
+  containers.forEach((container, index) => {
+    container.innerHTML = parts[index];
+  });
+}
+
 /** Shows a helpful message if the browser cannot load the page sections. */
 function showSectionLoadError() {
   document.querySelector('main').innerHTML =
-    '<p class="LoadError">Obsah se nepodařilo načíst. Spusťte web přes lokální HTTP server, například příkazem <code>python -m http.server</code> ve složce webu.</p>';
+    '<p class="LoadError">Obsah se nepodařilo načíst. Zkuste stránku obnovit, nebo nám zavolejte na <a href="tel:+420485147274">+420 485 147 274</a>.</p>';
 }
 
-Promise.all(SECTIONS.map(loadSection))
-  .then(initializePage)
+document.getElementById('year').textContent = new Date().getFullYear();
+initializeMobileNavigation();
+loadSections()
+  .then(() => {
+    initializeContactForm();
+    // Links such as index.html#kontakt point into a section that has only just been added.
+    if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+  })
   .catch(showSectionLoadError);

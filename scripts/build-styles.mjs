@@ -11,8 +11,7 @@ const CSS_PARTS = [
   '05-about.css',
   '06-contact.css',
   '07-footer-privacy.css',
-  '08-theme.css',
-  '09-responsive.css',
+  '08-responsive.css',
 ];
 
 /** Reads one source CSS file from the styles folder. */

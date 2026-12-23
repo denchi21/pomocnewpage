@@ -40,32 +40,20 @@
     linear-gradient(0deg, #10251d55, transparent 55%);
   pointer-events: none;
 }
-.Hero .Eyebrow {
-  color: var(--lime);
-}
-.Hero h1 em {
-  color: var(--lime);
-}
-.Hero .HeroLead {
-  color: #e4ebe5;
-}
-.Hero .TextLink {
-  color: var(--lime);
-}
-.Hero .HeroNote {
-  color: #e1e9e1;
+.Hero .ButtonDark,
+.Hero .ButtonDark span {
+  color: var(--forest);
 }
 .Hero .ButtonDark {
   background: var(--lime);
-  color: var(--green);
-  transition: background-color .2s ease, transform .2s ease;
 }
 .Hero .ButtonDark:hover {
   background: #d5ebb9;
-  transform: translateY(-2px);
 }
-.Hero .ButtonDark span {
-  color: var(--green);
+.Hero .Eyebrow,
+.Hero .TextLink,
+.Hero h1 em {
+  color: var(--lime);
 }
 .Eyebrow {
   margin: 0 0 20px;
@@ -73,7 +61,7 @@
   letter-spacing: 1.8px;
   font-size: 12px;
   font-weight: 700;
-  color: var(--green);
+  color: var(--accent);
 }
 .EyebrowDot {
   display: inline-block;
@@ -88,7 +76,7 @@ h1, h2, h3, p {
   margin-top: 0;
 }
 h1, h2 {
-  font-family: var(--display);
+  font-family: var(--sans);
   font-weight: 600;
   letter-spacing: -2.8px;
   line-height: 1.08;
@@ -100,11 +88,11 @@ h1 {
 h1 em, h2 em {
   font-family: var(--serif);
   font-weight: 400;
-  color: #52755e;
+  color: var(--accentSoft);
 }
 .HeroLead {
   max-width: 440px;
-  color: #66716a;
+  color: #e4ebe5;
   font-size: 18px;
   line-height: 1.8;
 }
@@ -129,7 +117,7 @@ h1 em, h2 em {
 .TextLink {
   font-size: 16px;
   font-weight: 700;
-  color: var(--green);
+  color: var(--accent);
 }
 .TextLink span {
   margin-left: 9px;
@@ -140,7 +128,7 @@ h1 em, h2 em {
   gap: 13px;
   margin-top: 54px;
   font-size: 14px;
-  color: #778079;
+  color: #e1e9e1;
 }
 .NoteLine {
   height: 1px;
@@ -168,6 +156,7 @@ h1 em, h2 em {
 .ArtCard {
   position: relative;
   background: #fff;
+  color: var(--night);
   width: 355px;
   min-height: 255px;
   padding: 24px 26px 22px;
@@ -181,7 +170,7 @@ h1 em, h2 em {
   justify-content: space-between;
   font-size: 11px;
   letter-spacing: 1.5px;
-  color: #78837b;
+  color: #5f6b63;
 }
 .ArtDot {
   width: 8px;
@@ -191,14 +180,14 @@ h1 em, h2 em {
 }
 .ArtAmount {
   margin-top: 27px;
-  font: 600 26px var(--display);
+  font: 600 26px var(--sans);
   letter-spacing: -.8px;
 }
 .ArtAmount span {
   display: block;
   font: 14px var(--sans);
   letter-spacing: 0;
-  color: #849087;
+  color: #5f6b63;
   margin-top: 4px;
 }
 .Chart {
@@ -222,7 +211,7 @@ h1 em, h2 em {
   display: flex;
   justify-content: space-between;
   font-size: 11px;
-  color: #9aa49c;
+  color: #5f6b63;
   margin-top: 7px;
 }
 .ArtSeal {
@@ -233,13 +222,13 @@ h1 em, h2 em {
   width: 115px;
   height: 115px;
   border-radius: 50%;
-  background: var(--green);
+  background: var(--forest);
   color: white;
   display: flex;
   align-items: center;
   justify-content: center;
   flex-direction: column;
-  border: 5px solid var(--paper);
+  border: 5px solid #f4f6f1;
   outline: 1px solid #45644d;
   transform: rotate(8deg);
 }

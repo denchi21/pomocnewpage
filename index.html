@@ -3,17 +3,8 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#f6f5f0">
-    <script>
-      // Sets the theme before the page is first rendered to prevent a flash of the wrong theme.
-      (() => {
-        const SAVED_THEME = localStorage.getItem('pomoc-theme');
-        const PREFERRED_THEME = window.matchMedia('(prefers-color-scheme: dark)').matches
-          ? 'dark'
-          : 'light';
-        document.documentElement.dataset.theme = SAVED_THEME || PREFERRED_THEME;
-      })();
-    </script>
+    <meta name="theme-color" content="#f4f6f1">
+    <script src="theme.js?v=1"></script>
     <meta name="description" content="POMOC, k.s. — účetnictví, daňové poradenství, mzdy a auditorské služby v Českém Dubu.">
     <link rel="icon" href="src/images/favicon.svg" type="image/svg+xml">
     <link rel="preload" as="image" href="src/images/heroimagehigh.jpg" imagesrcset="src/images/heroimage.jpg 960w, src/images/heroimagehigh.jpg 1920w" imagesizes="100vw" fetchpriority="high">
@@ -21,7 +12,7 @@
       POMOC, k.s. — účetnictví, daně a audit
     </title>
     <link rel="stylesheet" href="modernnormalize.css">
-    <link rel="stylesheet" href="styles.css?v=4">
+    <link rel="stylesheet" href="styles.css?v=7">
   </head>
   <body>
     <header class="Topbar">
@@ -38,16 +29,11 @@
       </div>
     </header>
     <main id="domu">
-      <div id="hero">
-      </div>
-      <div id="trust">
-      </div>
-      <div id="services">
-      </div>
-      <div id="about">
-      </div>
-      <div id="contact">
-      </div>
+      <div data-section="hero"></div>
+      <div data-section="trust"></div>
+      <div data-section="services"></div>
+      <div data-section="about"></div>
+      <div data-section="contact"></div>
     </main>
     <footer>
       <div class="FooterInner">
@@ -57,9 +43,7 @@
         <span>© <span id="year"></span> POMOC, k.s.</span><a href="privacy.html">Informace o zpracování osobních údajů</a><span>Český Dub · Česká republika</span>
       </div>
     </footer>
-    <script src="contactconfig.js?v=2" defer>
-    </script>
-    <script src="app.js?v=3" defer>
-    </script>
+    <script src="contactconfig.js?v=2" defer></script>
+    <script src="app.js?v=6" defer></script>
   </body>
 </html>

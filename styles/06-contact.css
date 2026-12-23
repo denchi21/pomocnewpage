@@ -34,7 +34,7 @@
   border-radius: 50%;
   display: grid;
   place-items: center;
-  color: var(--green);
+  color: var(--accent);
 }
 .ContactDetails small, .ContactDetails strong {
   display: block;
@@ -42,7 +42,7 @@
 .ContactDetails small {
   font-size: 11px;
   letter-spacing: 1.2px;
-  color: #849087;
+  color: var(--muted);
 }
 .ContactDetails strong {
   font-size: 15px;
@@ -57,24 +57,24 @@
   padding-top: 15px;
   border-top: 1px solid var(--line);
   font-size: 13px;
-  color: #79837c;
+  color: var(--muted);
 }
 .CompanyData dd {
   margin: 0;
 }
 .ContactForm {
-  background: var(--white);
+  background: var(--surface);
   padding: 34px;
   border: 1px solid var(--line);
   box-shadow: 0 15px 45px #1a35250a;
 }
 .ContactForm h3 {
-  font: 600 25px var(--display);
+  font: 600 25px var(--sans);
   margin-bottom: 4px;
 }
 .ContactForm>p {
   font-size: 15px;
-  color: #818a83;
+  color: var(--muted);
   margin-bottom: 20px;
 }
 .ContactForm label {
@@ -97,17 +97,15 @@
   width: 100%;
   margin-top: 6px;
   padding: 11px 12px;
-  border: 1px solid var(--line);
+  border: 1px solid var(--fieldLine);
   border-radius: 2px;
   background: var(--field);
   font: 16px var(--sans);
   color: var(--ink);
-  outline-color: #92b278;
 }
-.ContactForm input,
-.ContactForm select,
-.ContactForm textarea {
-  min-width: 0;
+.ContactForm ::placeholder {
+  color: var(--muted);
+  opacity: 1;
 }
 .FormTrap {
   position: absolute;
@@ -123,21 +121,21 @@
 .ContactForm textarea {
   resize: vertical;
 }
-.PrivacyCheck {
-  display: flex!important;
+.ContactForm .PrivacyCheck {
+  display: flex;
   align-items: start;
   gap: 8px;
-  font-size: 13px!important;
-  color: #737e76!important;
-  font-weight: 400!important;
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--muted);
 }
 .PrivacyCheck input {
   margin: 2px 0 0;
-  accent-color: var(--green);
+  accent-color: var(--accent);
 }
 .PrivacyCheck a {
   text-decoration: underline;
-  color: var(--link);
+  color: var(--accent);
 }
 .FormSubmit {
   width: 100%;
@@ -150,8 +148,7 @@
 .FormSubmit span {
   float: right;
 }
-.FormNote {
-  font-size: 12px!important;
-  margin: 11px 0 0!important;
-  color: #88928b!important;
+.ContactForm .FormNote {
+  font-size: 13px;
+  margin: 11px 0 0;
 }

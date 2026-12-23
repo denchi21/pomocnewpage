@@ -1,11 +1,11 @@
 /* Site header and navigation */
 .Topbar {
   height: 82px;
-  padding: 0 max(calc((100vw - 1200px)/2),6vw);
+  padding: 0 max(30px, calc((100vw - 1140px) / 2));
   display: flex;
   align-items: center;
   justify-content: space-between;
-  border-bottom: 1px solid rgba(23,37,31,.08);
+  border-bottom: 1px solid var(--line);
   background: var(--paper);
   position: sticky;
   top: 0;
@@ -25,17 +25,14 @@
   overflow: hidden;
   border: 1px solid var(--line);
   border-radius: 50%;
-  background: var(--white);
+  background: var(--surface);
   color: var(--ink);
   cursor: pointer;
-  transition: background-color .25s ease, border-color .25s ease, transform .25s ease;
-}
-:root[data-theme='dark'] .Topbar {
-  border-bottom-color: #ffffff18;
+  transition: transform .25s ease;
 }
 .ThemeToggle:hover {
   transform: rotate(-12deg);
-  border-color: #9ab28d;
+  border-color: var(--accentSoft);
 }
 .ThemeIcon {
   position: absolute;
@@ -64,7 +61,7 @@
   display: flex;
   align-items: center;
   gap: 11px;
-  font: 800 20px var(--display);
+  font: 800 20px var(--sans);
   letter-spacing: -1px;
 }
 .BrandMark {
@@ -99,8 +96,7 @@ nav a:not(.NavCta) {
 }
 .Button,
 .NavCta {
-  transition: background-color .2s ease, color .2s ease, border-color .2s ease,
-    transform .2s ease, box-shadow .2s ease;
+  transition: transform .2s ease, box-shadow .2s ease;
 }
 .Button span,
 .NavCta span {
@@ -114,7 +110,7 @@ nav a:not(.NavCta) {
 }
 .ButtonDark:hover,
 .NavCta:hover {
-  background: #285743;
+  background: var(--greenHover);
 }
 .Button:hover span,
 .NavCta:hover span {
@@ -134,9 +130,6 @@ nav a:not(.NavCta) {
   border: 0;
   font-size: 23px;
   color: var(--ink);
-}
-:root[data-theme='dark'] nav a:not(.NavCta) {
-  color: var(--muted);
 }
 .SectionWrap {
   max-width: 1200px;
