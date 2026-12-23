@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+  <!-- Test picture: small town houses with a church -->
+  <path fill="#d5e4e3" d="M0 0h1600v900H0z"/>
+  <path fill="#b3cbb4" d="M0 480c300-110 560-90 820-30s520-60 780 0v450H0z"/>
+  <path fill="#f3ead4" d="M700 330h130v400H700z"/>
+  <path fill="#5c7f78" d="M690 330 765 130l75 200z"/>
+  <circle cx="765" cy="400" r="28" fill="#fff"/><path stroke="#35524a" stroke-width="5" fill="none" d="M765 382v18l12 8"/>
+  <path fill="#edc983" d="M90 500h250v400H90z"/><path fill="#f5efe2" d="M340 550h230v350H340z"/><path fill="#d99b7c" d="M570 520h210v380H570z"/>
+  <path fill="#f3ddb0" d="M780 560h260v340H780z"/><path fill="#b9d0b5" d="M1040 500h220v400h-220z"/><path fill="#f5efe2" d="M1260 540h260v360h-260z"/>
+  <path fill="#a6513b" d="m70 500 145-130 145 130zm250 50 135-110 135 110zm450 10 140-120 150 120zm470-20 150-120 150 120z"/>
+  <path fill="#7f3f31" d="m550 520 125-120 125 120zm470-20 130-130 130 130z"/>
+  <path fill="#48655d" d="M130 560h45v65h-45zm65 0h45v65h-45zm65 0h45v65h-45zM130 670h45v65h-45zm65 0h45v65h-45zm65 0h45v65h-45zM380 610h45v65h-45zm90 0h45v65h-45zM610 580h45v65h-45zm85 0h45v65h-45zM825 620h45v65h-45zm65 0h45v65h-45zm65 0h45v65h-45zM1080 560h45v65h-45zm90 0h45v65h-45zM1310 600h45v65h-45zm90 0h45v65h-45zM380 710h45v65h-45zm90 0h45v65h-45zM1080 670h45v65h-45zm90 0h45v65h-45z"/>
+  <path fill="#7d8b7f" d="M0 820h1600v80H0z"/>
+</svg>

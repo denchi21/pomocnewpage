@@ -8,6 +8,9 @@
   *::after {
     transition: none !important;
   }
+  .HeroStrip {
+    animation: none;
+  }
 }
 @media(max-width: 1200px) {
   .ServiceGrid {
@@ -15,6 +18,10 @@
   }
 }
 @media(max-width: 850px) {
+  /* Text spans the full width here, so the shade is even and stays readable over bright pictures. */
+  .HeroBackground::after {
+    background: #10251dcc;
+  }
   .Topbar {
     padding: 0 25px;
   }

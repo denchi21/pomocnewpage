@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+  <!-- Test picture: office shelves with binders -->
+  <path fill="#e6ded0" d="M0 0h1600v900H0z"/>
+  <defs><g id="b"><path fill="#4d7d8c" d="M0 0h70v230H0z"/><path fill="#dba74f" d="M78 0h70v230H78z"/><path fill="#8fb573" d="M156 0h70v230h-70z"/><path fill="#c9674c" d="M234 0h70v230h-70z"/><path fill="#365f50" d="M312 0h70v230h-70z"/><path fill="#fffaf0" d="M14 35h42v80H14zm78 0h42v80H92zm78 0h42v80h-42zm78 0h42v80h-42zm78 0h42v80h-42z"/><path fill="none" stroke="#fffaf0" stroke-width="6" d="M23 180a12 12 0 1 0 24 0 12 12 0 1 0-24 0m78 0a12 12 0 1 0 24 0 12 12 0 1 0-24 0m78 0a12 12 0 1 0 24 0 12 12 0 1 0-24 0m78 0a12 12 0 1 0 24 0 12 12 0 1 0-24 0m78 0a12 12 0 1 0 24 0 12 12 0 1 0-24 0"/></g></defs>
+  <use href="#b" x="70" y="50"/><use href="#b" x="620" y="50"/><use href="#b" x="1130" y="50"/>
+  <use href="#b" x="230" y="335"/><use href="#b" x="980" y="335"/>
+  <use href="#b" x="70" y="620"/><use href="#b" x="620" y="620"/><use href="#b" x="1130" y="620"/>
+  <path fill="#d08a64" d="M735 475h120l-16 90h-88z"/><path fill="#5d8f5f" d="M795 475c-110-20-120-90-110-120 60 10 100 50 110 120 0-90 40-130 100-130 10 60-30 120-100 130z"/>
+  <path fill="#9a6f48" d="M0 280h1600v28H0zm0 285h1600v28H0zm0 285h1600v50H0z"/>
+</svg>

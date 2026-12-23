@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+  <!-- Test picture: desk with a ledger, a calculator and coffee -->
+  <path fill="#c99a68" d="M0 0h1600v900H0z"/>
+  <path stroke="#b98a59" stroke-width="6" d="M0 180h1600M0 400h1600M0 620h1600M0 820h1600"/>
+  <g transform="rotate(-6 700 460)">
+    <path fill="#2f5a48" d="M330 180h780v560H330z"/><path fill="#fbf7ea" d="M350 200h365v520H350zm375 0h365v520H725z"/>
+    <path stroke="#a9bfae" stroke-width="4" d="M385 270h295M385 320h295M385 370h295M385 420h295M385 470h295M385 520h295M385 570h295M385 620h295M760 270h295M760 320h295M760 370h295M760 420h295"/>
+    <path stroke="#d98a6d" stroke-width="4" d="M600 235v440M975 235v210"/>
+    <path fill="#8fb573" d="M770 600h45v80h-45zm65-40h45v120h-45zm65 20h45v100h-45zm65-70h45v170h-45z"/>
+  </g>
+  <g transform="rotate(8 1300 560)">
+    <rect x="1170" y="380" width="270" height="390" rx="22" fill="#34433d"/><rect x="1195" y="408" width="220" height="70" rx="8" fill="#cfe3bd"/>
+    <path fill="#eef0e6" d="M1195 505h46v46h-46zm58 0h46v46h-46zm58 0h46v46h-46zm-116 62h46v46h-46zm58 0h46v46h-46zm58 0h46v46h-46zm-116 62h46v46h-46zm58 0h46v46h-46zm58 0h46v46h-46zm-116 62h104v46h-104zm116 0h46v46h-46z"/>
+    <path fill="#e0a052" d="M1369 505h46v108h-46zm0 124h46v108h-46z"/>
+  </g>
+  <circle cx="1290" cy="190" r="125" fill="#f5efe2"/><circle cx="1290" cy="190" r="82" fill="#fff"/><circle cx="1290" cy="190" r="68" fill="#6b412b"/>
+  <path stroke="#26463b" stroke-width="20" stroke-linecap="round" d="m150 700 90-380"/>
+</svg>

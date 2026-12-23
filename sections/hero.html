@@ -1,9 +1,14 @@
 <section class="Hero SectionWrap">
   <div class="HeroBackground" aria-hidden="true">
-    <picture>
-      <source srcset="src/images/heroimage.jpg 960w, src/images/heroimagehigh.jpg 1920w" sizes="100vw" type="image/jpeg">
-      <img class="HeroImage" src="src/images/heroimagehigh.jpg" srcset="src/images/heroimage.jpg 960w, src/images/heroimagehigh.jpg 1920w" sizes="100vw" width="1920" height="1080" alt="" fetchpriority="high">
-    </picture>
+    <!-- Slowly moving strip. Add, remove or replace pictures here; app.js repeats them so the loop has no gap. -->
+    <div class="HeroStrip">
+      <div class="HeroSlides">
+        <img src="src/images/herotest1.svg" alt="" fetchpriority="high">
+        <img src="src/images/herotest2.svg" alt="">
+        <img src="src/images/herotest3.svg" alt="">
+        <img src="src/images/herotest4.svg" alt="">
+      </div>
+    </div>
   </div>
   <div class="HeroCopy">
     <p class="Eyebrow">

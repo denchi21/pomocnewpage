@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+  <!-- Test picture: mountain with a transmitter tower at dawn -->
+  <defs><linearGradient id="s" x2="0" y2="1"><stop stop-color="#7fa9bd"/><stop offset=".6" stop-color="#f7dcae"/><stop offset="1" stop-color="#f2b98a"/></linearGradient></defs>
+  <path fill="url(#s)" d="M0 0h1600v900H0z"/>
+  <circle cx="1120" cy="400" r="88" fill="#fff4d6"/>
+  <path fill="#a9b7b0" d="M0 560 260 470l220 60 250-110 300 120 260-80 310 100v340H0z"/>
+  <path fill="#5f8078" d="M0 690 300 590 620 430 700 385h40l90 45 330 170 440 90v210H0z"/>
+  <path fill="#eef0e6" d="M668 392c30-60 42-120 48-230h8c6 110 18 170 48 230z"/>
+  <path fill="#33544a" d="M0 760c260-90 480-60 760-20s560-50 840 0v160H0z"/>
+  <path fill="#1f3b31" d="m60 900 60-190 60 190zm130 0 45-140 45 140zm1040 0 70-220 70 220zm150 0 50-160 50 160zM500 900l40-120 40 120z"/>
+</svg>

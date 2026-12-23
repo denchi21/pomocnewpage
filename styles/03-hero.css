@@ -22,15 +22,30 @@
   overflow: hidden;
   background: #182d25;
 }
-.HeroBackground picture,
-.HeroImage {
-  display: block;
-  width: 100%;
+/* The strip holds the pictures twice, so moving it by half its width loops without a jump. */
+.HeroStrip {
+  display: flex;
+  width: max-content;
+  height: 100%;
+  animation: HeroStripMove 144s linear infinite;
+}
+.HeroSlides {
+  display: flex;
   height: 100%;
 }
-.HeroImage {
+.HeroSlides img {
+  display: block;
+  flex: none;
+  width: clamp(520px, 62vw, 1200px);
+  max-width: none;
+  height: 100%;
   object-fit: cover;
   object-position: center 52%;
+}
+@keyframes HeroStripMove {
+  to {
+    transform: translateX(-50%);
+  }
 }
 .HeroBackground::after {
   position: absolute;

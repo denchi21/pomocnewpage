@@ -134,6 +134,13 @@ function initializeMobileNavigation() {
   }
 }
 
+/** Repeats the hero pictures once, so the moving strip can loop without a gap. */
+function initializeHeroStrip() {
+  const slides = document.querySelector('.HeroSlides');
+
+  slides.after(slides.cloneNode(true));
+}
+
 /** Loads every HTML file from sections/ and inserts them together, so the page does not jump. */
 async function loadSections() {
   const containers = [...document.querySelectorAll('[data-section]')];
@@ -158,6 +165,7 @@ document.getElementById('year').textContent = new Date().getFullYear();
 initializeMobileNavigation();
 loadSections()
   .then(() => {
+    initializeHeroStrip();
     initializeContactForm();
     // Links such as index.html#kontakt point into a section that has only just been added.
     if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();

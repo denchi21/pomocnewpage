@@ -242,15 +242,30 @@ nav a:not(.NavCta) {
   overflow: hidden;
   background: #182d25;
 }
-.HeroBackground picture,
-.HeroImage {
-  display: block;
-  width: 100%;
+/* The strip holds the pictures twice, so moving it by half its width loops without a jump. */
+.HeroStrip {
+  display: flex;
+  width: max-content;
+  height: 100%;
+  animation: HeroStripMove 144s linear infinite;
+}
+.HeroSlides {
+  display: flex;
   height: 100%;
 }
-.HeroImage {
+.HeroSlides img {
+  display: block;
+  flex: none;
+  width: clamp(520px, 62vw, 1200px);
+  max-width: none;
+  height: 100%;
   object-fit: cover;
   object-position: center 52%;
+}
+@keyframes HeroStripMove {
+  to {
+    transform: translateX(-50%);
+  }
 }
 .HeroBackground::after {
   position: absolute;
@@ -650,20 +665,6 @@ h1 em, h2 em {
 .AboutMonogram span {
   color: var(--panelAccent);
 }
-.AboutPhotoNote {
-  position: absolute;
-  top: 24px;
-  left: 24px;
-  z-index: 2;
-  max-width: 190px;
-  margin: 0;
-  padding: 8px 11px;
-  border: 1px solid var(--panelAccent);
-  background: var(--panel);
-  color: var(--panelInk);
-  font-size: 12px;
-  line-height: 1.5;
-}
 .AboutCaption {
   position: absolute;
   left: 29px;
@@ -978,6 +979,9 @@ footer {
   *::after {
     transition: none !important;
   }
+  .HeroStrip {
+    animation: none;
+  }
 }
 @media(max-width: 1200px) {
   .ServiceGrid {
@@ -985,6 +989,10 @@ footer {
   }
 }
 @media(max-width: 850px) {
+  /* Text spans the full width here, so the shade is even and stays readable over bright pictures. */
+  .HeroBackground::after {
+    background: #10251dcc;
+  }
   .Topbar {
     padding: 0 25px;
   }
