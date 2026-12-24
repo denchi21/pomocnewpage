@@ -28,13 +28,33 @@
   margin: 0;
 }
 .DetailIcon {
-  width: 34px;
-  height: 34px;
+  flex: none;
+  width: 42px;
+  height: 42px;
   border: 1px solid var(--line);
   border-radius: 50%;
   display: grid;
   place-items: center;
   color: var(--accent);
+  background: var(--chip);
+}
+/* Drawn as masks, the same way as the service icons in 04-services.css. */
+.DetailIcon::before {
+  content: "";
+  width: 23px;
+  height: 23px;
+  background: currentColor;
+  -webkit-mask: var(--icon) center / contain no-repeat;
+  mask: var(--icon) center / contain no-repeat;
+}
+.DetailIconEmail::before {
+  --icon: url("src/images/iconemail.svg");
+}
+.DetailIconPhone::before {
+  --icon: url("src/images/iconphone.svg");
+}
+.DetailIconAddress::before {
+  --icon: url("src/images/iconaddress.svg");
 }
 .ContactDetails small, .ContactDetails strong {
   display: block;

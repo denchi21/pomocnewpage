@@ -492,36 +492,7 @@ h1 em, h2 em {
   font-size: 13px;
 }
 
-/* Trust highlights and services */
-.TrustBand {
-  background: var(--band);
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
-}
-.TrustInner {
-  list-style: none;
-  max-width: 1200px;
-  padding: 26px 30px;
-  margin: auto;
-  display: grid;
-  grid-template-columns: repeat(4,1fr);
-  gap: 20px;
-}
-.TrustInner>li {
-  padding-left: 18px;
-  border-left: 1px solid var(--line);
-}
-.TrustInner strong, .TrustInner span {
-  display: block;
-}
-.TrustInner strong {
-  font: 600 17px var(--sans);
-}
-.TrustInner span {
-  font-size: 13px;
-  color: var(--muted);
-  margin-top: 4px;
-}
+/* Services */
 .ServicesSection {
   padding-top: 108px;
   padding-bottom: 95px;
@@ -567,15 +538,35 @@ h1 em, h2 em {
   box-shadow: 0 14px 30px #1a352514;
 }
 .ServiceIcon {
-  width: 35px;
-  height: 35px;
+  width: 48px;
+  height: 48px;
   border-radius: 50%;
   display: grid;
   place-items: center;
   color: var(--accent);
   background: var(--chip);
-  font-size: 17px;
-  margin-bottom: 22px;
+  margin-bottom: 20px;
+}
+/* Icons are separate files used as masks, so they take the theme color. Do not inline <svg> in sections/: Live Server cuts such files short. */
+.ServiceIcon::before {
+  content: "";
+  width: 27px;
+  height: 27px;
+  background: currentColor;
+  -webkit-mask: var(--icon) center / contain no-repeat;
+  mask: var(--icon) center / contain no-repeat;
+}
+.ServiceIconAccounting::before {
+  --icon: url("src/images/iconaccounting.svg");
+}
+.ServiceIconTaxes::before {
+  --icon: url("src/images/icontaxes.svg");
+}
+.ServiceIconPayroll::before {
+  --icon: url("src/images/iconpayroll.svg");
+}
+.ServiceIconAudit::before {
+  --icon: url("src/images/iconaudit.svg");
 }
 .ServiceNumber {
   font-size: 11px;
@@ -774,13 +765,33 @@ h1 em, h2 em {
   margin: 0;
 }
 .DetailIcon {
-  width: 34px;
-  height: 34px;
+  flex: none;
+  width: 42px;
+  height: 42px;
   border: 1px solid var(--line);
   border-radius: 50%;
   display: grid;
   place-items: center;
   color: var(--accent);
+  background: var(--chip);
+}
+/* Drawn as masks, the same way as the service icons in 04-services.css. */
+.DetailIcon::before {
+  content: "";
+  width: 23px;
+  height: 23px;
+  background: currentColor;
+  -webkit-mask: var(--icon) center / contain no-repeat;
+  mask: var(--icon) center / contain no-repeat;
+}
+.DetailIconEmail::before {
+  --icon: url("src/images/iconemail.svg");
+}
+.DetailIconPhone::before {
+  --icon: url("src/images/iconphone.svg");
+}
+.DetailIconAddress::before {
+  --icon: url("src/images/iconaddress.svg");
 }
 .ContactDetails small, .ContactDetails strong {
   display: block;
@@ -1005,10 +1016,6 @@ footer {
     height: 360px;
     margin-top: 5px;
   }
-  .TrustInner {
-    grid-template-columns: repeat(2,1fr);
-    row-gap: 23px;
-  }
   .ServiceGrid {
     grid-template-columns: repeat(2,1fr);
   }
@@ -1103,16 +1110,6 @@ footer {
   }
   .ArtSeal strong {
     font-size: 23px;
-  }
-  .TrustInner {
-    padding: 22px 24px;
-    gap: 18px 10px;
-  }
-  .TrustInner>li {
-    padding-left: 11px;
-  }
-  .TrustInner strong {
-    font-size: 14px;
   }
   .ServicesSection {
     padding-top: 69px;

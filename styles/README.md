@@ -15,7 +15,7 @@ node scripts/build-styles.mjs
 1. `01-settings.css` — all theme colors (light and dark), fonts and shared defaults.
 2. `02-navigation.css` — site header and navigation.
 3. `03-hero.css` — hero section.
-4. `04-trust-services.css` — trust highlights and services.
+4. `04-services.css` — services.
 5. `05-about.css` — about section.
 6. `06-contact.css` — contact details and form.
 7. `07-footer-privacy.css` — footer and privacy page.

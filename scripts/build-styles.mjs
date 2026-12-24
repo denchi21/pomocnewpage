@@ -7,7 +7,7 @@ const CSS_PARTS = [
   '01-settings.css',
   '02-navigation.css',
   '03-hero.css',
-  '04-trust-services.css',
+  '04-services.css',
   '05-about.css',
   '06-contact.css',
   '07-footer-privacy.css',

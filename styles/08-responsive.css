@@ -34,10 +34,6 @@
     height: 360px;
     margin-top: 5px;
   }
-  .TrustInner {
-    grid-template-columns: repeat(2,1fr);
-    row-gap: 23px;
-  }
   .ServiceGrid {
     grid-template-columns: repeat(2,1fr);
   }
@@ -132,16 +128,6 @@
   }
   .ArtSeal strong {
     font-size: 23px;
-  }
-  .TrustInner {
-    padding: 22px 24px;
-    gap: 18px 10px;
-  }
-  .TrustInner>li {
-    padding-left: 11px;
-  }
-  .TrustInner strong {
-    font-size: 14px;
   }
   .ServicesSection {
     padding-top: 69px;
